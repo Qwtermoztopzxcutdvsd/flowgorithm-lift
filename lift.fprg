@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="lift"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-13 05:31:43 "/>
+        <attribute name="created" value="VXNlcjtXSU4tTjJVOEJMVjdSR1Q7MjAyNi0xMi0xMzsiMDQ6NTE6NDUgIjsyNjc4"/>
+        <attribute name="edited" value="VXNlcjtXSU4tTjJVOEJMVjdSR1Q7MjAyNi0xMi0xMzsiMDU6MzE6NDMgIjsxOzI3ODM="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="floors, current, target" type="Integer" array="False" size=""/>
+            <assign variable="current" expression="1"/>
+            <input variable="floors"/>
+            <input variable="target"/>
+            <output expression="&quot;&#1052;&#1099; &#1077;&#1076;&#1077;&#1084; &#1085;&#1072; &#1101;&#1090;&#1072;&#1078; &quot; &amp; target" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
