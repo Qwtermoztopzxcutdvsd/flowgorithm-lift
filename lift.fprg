@@ -4,45 +4,57 @@
         <attribute name="name" value="lift"/>
         <attribute name="authors" value="User"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-16 06:41:50 "/>
+        <attribute name="saved" value="2026-12-16 07:23:27 "/>
         <attribute name="created" value="VXNlcjtXSU4tTjJVOEJMVjdSR1Q7MjAyNi0xMi0xMzsiMDQ6NTE6NDUgIjsyNjc4"/>
-        <attribute name="edited" value="VXNlcjtXSU4tTjJVOEJMVjdSR1Q7MjAyNi0xMi0xNjsiMDY6NDE6NTAgIjszOzI3ODg="/>
+        <attribute name="edited" value="VXNlcjtXSU4tTjJVOEJMVjdSR1Q7MjAyNi0xMi0xNjsiMDc6MjM6MjcgIjs0OzI3OTQ="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
-            <declare name="floors, current, target" type="Integer" array="False" size=""/>
+            <declare name="floors, current, target, up, down, path" type="Integer" array="False" size=""/>
             <assign variable="current" expression="1"/>
+            <assign variable="up" expression="0"/>
+            <assign variable="down" expression="0"/>
+            <assign variable="path" expression="0"/>
             <input variable="floors"/>
             <while expression="floors &lt; 2 or floors &gt; 25">
                 <output expression="&quot;&#1069;&#1090;&#1072;&#1078;&#1077;&#1081; &#1076;&#1086;&#1083;&#1078;&#1085;&#1083; &#1073;&#1099;&#1090;&#1100; &#1086;&#1090; 2 &#1076;&#1086; 25&quot;" newline="True"/>
                 <input variable="floors"/>
             </while>
             <input variable="target"/>
-            <if expression="target &lt; 1 or target &gt; floors">
-                <then>
-                    <output expression="&quot;&#1053;&#1077;&#1090; &#1090;&#1072;&#1082;&#1086;&#1075;&#1086; &#1101;&#1090;&#1072;&#1078;&#1072;&quot;" newline="True"/>
-                </then>
-                <else>
-                    <if expression="target &gt; current">
-                        <then>
-                            <output expression="&quot;&#1045;&#1076;&#1077;&#1084; &#1074;&#1074;&#1077;&#1088;&#1093; &#1085;&#1072; &#1101;&#1090;&#1072;&#1078; &quot; &amp; target" newline="True"/>
-                            <assign variable="current" expression="target"/>
-                        </then>
-                        <else>
-                            <if expression="target &lt; current">
-                                <then>
-                                    <output expression="&quot;&#1045;&#1076;&#1077;&#1084; &#1074;&#1085;&#1080;&#1079; &#1085;&#1072; &#1101;&#1090;&#1072;&#1078; &quot; &amp; target" newline="True"/>
-                                    <assign variable="current" expression="target"/>
-                                </then>
-                                <else>
-                                    <output expression="&quot;&#1042;&#1099; &#1091;&#1078;&#1077; &#1085;&#1072; &#1101;&#1090;&#1072;&#1078;&#1077; &quot; &amp; target" newline="True"/>
-                                </else>
-                            </if>
-                        </else>
-                    </if>
-                </else>
-            </if>
+            <while expression="target !=0">
+                <if expression="target &lt; 1 or target &gt; floors">
+                    <then>
+                        <output expression="&quot;&#1053;&#1077;&#1090; &#1090;&#1072;&#1082;&#1086;&#1075;&#1086; &#1101;&#1090;&#1072;&#1078;&#1072;&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <if expression="target &gt; current">
+                            <then>
+                                <output expression="&quot;&#1045;&#1076;&#1077;&#1084; &#1074;&#1074;&#1077;&#1088;&#1093; &#1085;&#1072; &#1101;&#1090;&#1072;&#1078; &quot; &amp; target" newline="True"/>
+                                <assign variable="up" expression="up + 1"/>
+                                <assign variable="path" expression="path + (target - current)"/>
+                                <assign variable="current" expression="target"/>
+                            </then>
+                            <else>
+                                <if expression="target &lt; current">
+                                    <then>
+                                        <output expression="&quot;&#1045;&#1076;&#1077;&#1084; &#1074;&#1085;&#1080;&#1079; &#1085;&#1072; &#1101;&#1090;&#1072;&#1078; &quot; &amp; target" newline="True"/>
+                                        <assign variable="down" expression="down + 1"/>
+                                        <assign variable="path" expression="path + (current - target)"/>
+                                        <assign variable="current" expression="target"/>
+                                    </then>
+                                    <else>
+                                        <output expression="&quot;&#1042;&#1099; &#1091;&#1078;&#1077; &#1085;&#1072; &#1101;&#1090;&#1072;&#1078;&#1077; &quot; &amp; target" newline="True"/>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+                <input variable="target"/>
+            </while>
+            <output expression="&quot;&#1055;&#1086;&#1077;&#1079;&#1076;&#1086;&#1082;: &quot;&amp;(up + down) &amp;&quot; (&#1074;&#1074;&#1077;&#1088;&#1093; &quot; &amp; up &amp; &quot;,&#1074;&#1085;&#1080;&#1079; &quot;&amp; down &amp;&quot;)&quot;" newline="True"/>
+            <output expression="&quot;&#1055;&#1088;&#1086;&#1081;&#1076;&#1077;&#1085;&#1086; &#1101;&#1090;&#1072;&#1078;&#1077;&#1081;: &quot; &amp; path" newline="True"/>
         </body>
     </function>
 </flowgorithm>
